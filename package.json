@@ -1,0 +1,76 @@
+{
+  "name": "master-discipline",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MASTER DISCIPLINE - Personal Discipline and DSA Tracker",
+  "author": "Master Discipline",
+  "type": "module",
+  "main": "electron/main.js",
+
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "electron:dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "dist:win": "npm run build && electron-builder --win nsis"
+  },
+
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sql.js": "^1.17.0"
+  },
+
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.0",
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^9.0.0",
+    "cross-env": "^10.0.0",
+    "electron": "^40.0.0",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.14.0",
+    "vite": "^8.4.0",
+    "wait-on": "^8.0.0"
+  },
+
+  "allowScripts": {
+    "electron@40.10.6": true
+  },
+
+  "build": {
+    "appId": "com.masterdiscipline.app",
+    "productName": "MASTER DISCIPLINE",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MASTER DISCIPLINE"
+    }
+  }
+}
